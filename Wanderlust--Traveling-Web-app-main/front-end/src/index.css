@@ -1,0 +1,52 @@
+/* css main variables */
+:root {
+  --primary-color: #00ff94;
+  --secondary-color: ;
+  --main-gradient: #0d9cdb;
+  --main-gradient-up-to-down: #0d9cdb;
+  --second-gradient: #0d9cdb;
+  --font-family: poppins;
+  --base-line-height: 1.6;
+  --x-padding: 40px;
+  --basic-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "poppins";
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}

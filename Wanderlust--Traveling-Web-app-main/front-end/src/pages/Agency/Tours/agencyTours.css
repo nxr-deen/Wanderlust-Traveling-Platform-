@@ -1,0 +1,145 @@
+.agencyTours {
+  width: 100%;
+  padding: 10px 20px;
+  .agency-tour-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .tour-list-titles {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    .tour-list-title {
+      width: 25%;
+      display: flex;
+      justify-content: center;
+    }
+    .days {
+      width: 20%;
+    }
+    .delete {
+      width: 5%;
+    }
+  }
+  .agency-main-section {
+    padding-left: 6.5rem;
+  }
+  /* responsive */
+  @media (max-width: 1100px) {
+    .agency-main-section {
+      width: 100%;
+      align-items: center;
+      padding-left: 6.5rem;
+    }
+    .agency-upper-section {
+      .agency-upper-section-buttons {
+        min-width: 45%;
+        max-width: 45%;
+        gap: 0.8rem;
+      }
+      .search-and-management-buttons {
+        width: 50%;
+        .agency-search-bar {
+          p {
+            font-size: 0.7rem;
+            text-align: center;
+            margin: 0 5px;
+          }
+          img {
+            width: 15px;
+          }
+        }
+      }
+    }
+    .tour-list-titles {
+      font-size: 0.8rem;
+    }
+    .chevron-button {
+      width: fit-content;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+    }
+    .create-tour-button {
+      width: fit-content;
+      font-size: 0.8rem;
+    }
+  }
+  @media (max-width: 750px) {
+    .agencyTours {
+      display: flex;
+      flex-direction: column;
+    }
+    .agency-navbar-container {
+      display: none;
+    }
+    .agency-main-section {
+      align-items: center;
+      padding-left: unset;
+      margin: unset;
+    }
+  }
+  @media (max-width: 550px) {
+    padding: 10px 10px;
+    .agency-upper-section {
+      .agency-upper-section-buttons {
+        .chevron-button {
+          font-size: 0.6rem;
+          padding: 6px 6px;
+          img {
+            display: none;
+          }
+        }
+        .create-tour-button {
+          font-size: 0.6rem;
+          padding: 6px 6px;
+          &::after {
+            display: none;
+          }
+          &::before {
+            display: none;
+          }
+        }
+      }
+      .search-and-management-buttons {
+        width: 60%;
+        justify-content: center;
+        gap: 5px;
+        .agency-search-bar {
+          .agency-search {
+            &::after {
+              display: none;
+            }
+            padding: 0;
+          }
+          p {
+            font-size: 0.6rem;
+            text-align: center;
+            margin: 0;
+          }
+          img {
+            width: 10px;
+          }
+        }
+        .management-buttons {
+          gap: 5px;
+          .management-button {
+            img {
+              width: 12px;
+            }
+          }
+        }
+      }
+    }
+    .agency-tour-list-item {
+      .image-container {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,246 @@
+.agency-main-section {
+  width: 100%;
+  padding-left: calc(9% - 32px);
+  display: flex;
+  flex-direction: column;
+  margin-left: 2rem;
+  .agency-bottom-section {
+    display: flex;
+    flex: 1;
+    gap: 1rem;
+  }
+  /* devide the section into left and right section */
+  .agency-left-side {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-right: 2rem;
+    gap: 1rem;
+  }
+  .images-and-expenses {
+    width: 100%;
+    max-height: 400px;
+    display: flex;
+  }
+
+  /* Styling for the image swiper */
+  .swiper-container {
+    max-width: 500px;
+    min-width: 500px;
+    max-height: 300px;
+    min-height: fit-content;
+    padding: 5px;
+    position: relative;
+    .slide-caption {
+      text-transform: capitalize;
+      position: absolute;
+      top: 25%;
+      left: 5%;
+      color: white;
+      font-size: 2.2rem;
+      font-weight: 700;
+      z-index: 100000;
+    }
+    .slide-caption-city {
+      position: absolute;
+      top: 25%;
+      left: 5%;
+      color: white;
+      transform: translate(-10%, -50%);
+      font-size: 0.8rem;
+      font-weight: 400;
+      z-index: 100000;
+    }
+    img {
+      object-fit: cover;
+      margin-top: 5px;
+      border-radius: 10px;
+      aspect-ratio: 700/300;
+      filter: brightness(65%);
+    }
+    .swiper-pagination-bullet {
+      display: none;
+    }
+    .swiper-button-prev,
+    .swiper-button-next {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: black;
+      background-color: white;
+    }
+    .swiper-button-prev {
+      top: unset;
+      bottom: 0;
+      left: 10px;
+      transform: translateY(-50%);
+    }
+    .swiper-button-next {
+      top: unset;
+      bottom: 0;
+      left: 10px;
+      transform: translate(150%, -50%);
+    }
+    .swiper-button-prev:after,
+    .swiper-button-next:after {
+      font-size: 16px;
+      padding-top: 2px;
+      font-weight: bolder;
+      -webkit-text-stroke-width: 1px;
+      -webkit-text-stroke-color: black;
+    }
+    .swiper-button-next:after {
+      padding-left: 2px;
+    }
+    .swiper-button-prev:after {
+      padding-right: 2px;
+    }
+    .swiper-button-disabled {
+      opacity: unset;
+      &:after {
+        opacity: 41%;
+      }
+    }
+    .swiper {
+      max-height: 100%;
+    }
+  }
+  /* end of image swipper styles */
+
+  /* start styling the info cards */
+  .info-cards {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .map-and-collaborations {
+    display: flex;
+    flex: 1;
+    .map-container {
+      height: 100%;
+      min-height: 200px;
+      width: 30%;
+      border-radius: 10px;
+      box-shadow: var(--basic-shadow);
+      .leaflet-container {
+        height: 100%;
+        width: 100%;
+        border-radius: 10px;
+      }
+    }
+  }
+
+  .agency-right-side {
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      height: 90%;
+      width: 1px;
+      background-color: rgba(0, 0, 0, 0.26);
+      left: -5%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .right-side-upper-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      h2 {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+    }
+  }
+  /* responsive */
+  /* swiper*/
+  @media (max-width: 1280px) {
+    .swiper-container {
+      max-width: 450px;
+    }
+  }
+  @media (max-width: 1100px) {
+    .swiper-container {
+      max-width: 400px;
+      min-width: 400px;
+      .swiper {
+        max-width: 400px;
+        margin: 0;
+      }
+      img {
+        max-width: 400px;
+      }
+    }
+    .agency-bottom-section {
+      flex-direction: column;
+      .info-cards {
+        flex-wrap: wrap;
+        gap: 1rem;
+        .agency-tour-info-card {
+          min-width: 250px;
+        }
+        .destination-info-card {
+          min-width: 400px;
+        }
+      }
+      .agency-right-side {
+        width: 100%;
+        &::after {
+          display: none;
+        }
+      }
+      .timeline {
+        width: 100%;
+      }
+    }
+  }
+  @media (max-width: 600px) {
+    .agency-bottom-section {
+      .agency-left-side {
+        margin-right: 0;
+      }
+      .info-cards {
+        margin: 20px 0;
+      }
+      .agency-tour-info-card {
+        width: 100%;
+      }
+      .images-and-expenses {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        .swiper-container {
+          max-width: 100%;
+          min-width: 100%;
+          align-self: center;
+        }
+        .expenses {
+          align-self: center;
+        }
+      }
+      .map-and-collaborations {
+        flex-direction: column-reverse;
+
+        gap: 1rem;
+        .map-container {
+          width: 100%;
+        }
+        .collaborations {
+          width: 100%;
+          margin: 0;
+        }
+      }
+    }
+  }
+}
